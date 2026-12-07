@@ -140,10 +140,13 @@ class _InventarioScreenState extends State<InventarioScreen> {
                           color: colorScheme.primary,
                         ),
                         const SizedBox(height: 12),
-                        Text(
-                          'Sin componentes que coincidan',
-                          textAlign: TextAlign.center,
-                          style: textTheme.titleMedium,
+                        Semantics(
+                          header: true,
+                          child: Text(
+                            'Sin componentes que coincidan',
+                            textAlign: TextAlign.center,
+                            style: textTheme.titleMedium,
+                          ),
                         ),
                         const SizedBox(height: 6),
                         Text(
@@ -155,10 +158,13 @@ class _InventarioScreenState extends State<InventarioScreen> {
                         ),
                         const SizedBox(height: 16),
                         Center(
-                          child: OutlinedButton.icon(
-                            onPressed: () => _clearFilters(vm),
-                            icon: const Icon(Icons.clear_all_rounded),
-                            label: const Text('Limpiar filtros'),
+                          child: Tooltip(
+                            message: 'Restablecer búsqueda y filtro de categoría',
+                            child: OutlinedButton.icon(
+                              onPressed: () => _clearFilters(vm),
+                              icon: const Icon(Icons.clear_all_rounded),
+                              label: const Text('Limpiar filtros'),
+                            ),
                           ),
                         ),
                       ],
@@ -237,7 +243,7 @@ class _InventarioFilterBar extends StatelessWidget {
             ),
           ),
           SizedBox(
-            height: 48,
+            height: 54,
             child: ListView.separated(
               padding: const EdgeInsets.symmetric(horizontal: 16),
               scrollDirection: Axis.horizontal,
@@ -246,10 +252,13 @@ class _InventarioFilterBar extends StatelessWidget {
               itemBuilder: (BuildContext context, int index) {
                 final String categoria = categorias[index];
                 final bool selected = selectedCategoria == categoria;
-                return FilterChip(
-                  label: Text(categoria),
-                  selected: selected,
-                  onSelected: (_) => onCategoriaSelected(categoria),
+                return Tooltip(
+                  message: 'Filtrar inventario por categoría $categoria',
+                  child: FilterChip(
+                    label: Text(categoria),
+                    selected: selected,
+                    onSelected: (_) => onCategoriaSelected(categoria),
+                  ),
                 );
               },
             ),
@@ -257,9 +266,12 @@ class _InventarioFilterBar extends StatelessWidget {
           if (totalCount > 0)
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
-              child: Text(
-                'Mostrando $filteredCount de $totalCount componentes',
-                style: textTheme.labelSmall,
+              child: Semantics(
+                liveRegion: true,
+                child: Text(
+                  'Mostrando $filteredCount de $totalCount componentes',
+                  style: textTheme.labelSmall,
+                ),
               ),
             ),
           const Divider(),

@@ -390,28 +390,33 @@ class _AsignarComponenteScreenState extends State<AsignarComponenteScreen> {
                 ),
               ),
               const SizedBox(height: 24),
-              FilledButton.icon(
-                onPressed:
-                    transaccionesVm.isSaving ||
-                        reparaciones.isEmpty ||
-                        componentes.isEmpty ||
-                        isReparacionTerminada
-                    ? null
-                    : () => _submit(selectedReparacion, selectedComponente),
-                icon: transaccionesVm.isSaving
-                    ? SizedBox(
-                        width: 18,
-                        height: 18,
-                        child: CircularProgressIndicator(
-                          strokeWidth: 2,
-                          color: colorScheme.onPrimary,
-                        ),
-                      )
-                    : const Icon(Icons.check_circle_outline_rounded),
-                label: Text(
-                  transaccionesVm.isSaving
-                      ? 'Procesando transacción...'
-                      : 'Registrar consumo',
+              Tooltip(
+                message: isReparacionTerminada
+                    ? 'No disponible para órdenes en estado Terminado'
+                    : 'Registrar consumo y descontar stock en Supabase',
+                child: FilledButton.icon(
+                  onPressed:
+                      transaccionesVm.isSaving ||
+                          reparaciones.isEmpty ||
+                          componentes.isEmpty ||
+                          isReparacionTerminada
+                      ? null
+                      : () => _submit(selectedReparacion, selectedComponente),
+                  icon: transaccionesVm.isSaving
+                      ? SizedBox(
+                          width: 18,
+                          height: 18,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2,
+                            color: colorScheme.onPrimary,
+                          ),
+                        )
+                      : const Icon(Icons.check_circle_outline_rounded),
+                  label: Text(
+                    transaccionesVm.isSaving
+                        ? 'Procesando transacción...'
+                        : 'Registrar consumo',
+                  ),
                 ),
               ),
             ],
@@ -505,21 +510,24 @@ class _ImpactPreviewCard extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: 6),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  const Text('Stock tras consumo'),
-                  Text(
-                    stockRestante >= 0
-                        ? '$stockRestante unidades'
-                        : 'Stock insuficiente',
-                    style: textTheme.labelLarge?.copyWith(
-                      color: stockRestante >= 0
-                          ? colorScheme.primary
-                          : colorScheme.error,
+              Semantics(
+                liveRegion: true,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    const Text('Stock tras consumo'),
+                    Text(
+                      stockRestante >= 0
+                          ? '$stockRestante unidades'
+                          : 'Stock insuficiente',
+                      style: textTheme.labelLarge?.copyWith(
+                        color: stockRestante >= 0
+                            ? colorScheme.primary
+                            : colorScheme.error,
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
               const SizedBox(height: 12),
               const Divider(),

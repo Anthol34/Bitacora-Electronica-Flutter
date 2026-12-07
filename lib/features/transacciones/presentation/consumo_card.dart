@@ -33,9 +33,13 @@ class ConsumoCard extends StatelessWidget {
         '\$${consumo.precioUnitarioMomento.toStringAsFixed(2)} c/u';
 
     return Semantics(
+      container: true,
+      explicitChildNodes: true,
+      button: onTap != null,
       label:
           '${consumo.componenteNombre}, cantidad ${consumo.cantidadUtilizada}, '
           'usado en ${consumo.equipoNombre}, subtotal $subtotalTexto',
+      hint: onTap != null ? 'Toca para ver la orden de reparación' : null,
       child: Card(
         clipBehavior: Clip.antiAlias,
         child: InkWell(
