@@ -93,11 +93,15 @@ class ReparacionCard extends StatelessWidget {
                       color: colorScheme.onSurfaceVariant,
                     ),
                     const SizedBox(width: 6),
-                    Text(
-                      '$ordenLabel · $fechaTexto',
-                      style: textTheme.labelSmall,
+                    Expanded(
+                      child: Text(
+                        '$ordenLabel · $fechaTexto',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: textTheme.labelSmall,
+                      ),
                     ),
-                    const Spacer(),
+                    const SizedBox(width: 8),
                     Text(
                       costoTexto,
                       style: textTheme.titleSmall?.copyWith(

@@ -140,10 +140,13 @@ class _ReparacionesScreenState extends State<ReparacionesScreen> {
                           color: colorScheme.primary,
                         ),
                         const SizedBox(height: 12),
-                        Text(
-                          'Sin coincidencias para el filtro actual',
-                          textAlign: TextAlign.center,
-                          style: textTheme.titleMedium,
+                        Semantics(
+                          header: true,
+                          child: Text(
+                            'Sin coincidencias para el filtro actual',
+                            textAlign: TextAlign.center,
+                            style: textTheme.titleMedium,
+                          ),
                         ),
                         const SizedBox(height: 6),
                         Text(
@@ -155,10 +158,13 @@ class _ReparacionesScreenState extends State<ReparacionesScreen> {
                         ),
                         const SizedBox(height: 16),
                         Center(
-                          child: OutlinedButton.icon(
-                            onPressed: () => _clearFilters(vm),
-                            icon: const Icon(Icons.clear_all_rounded),
-                            label: const Text('Limpiar filtros'),
+                          child: Tooltip(
+                            message: 'Restablecer búsqueda y filtro de estado',
+                            child: OutlinedButton.icon(
+                              onPressed: () => _clearFilters(vm),
+                              icon: const Icon(Icons.clear_all_rounded),
+                              label: const Text('Limpiar filtros'),
+                            ),
                           ),
                         ),
                       ],
@@ -236,7 +242,7 @@ class _ReparacionesFilterBar extends StatelessWidget {
             ),
           ),
           SizedBox(
-            height: 48,
+            height: 54,
             child: ListView.separated(
               padding: const EdgeInsets.symmetric(horizontal: 16),
               scrollDirection: Axis.horizontal,
@@ -245,10 +251,13 @@ class _ReparacionesFilterBar extends StatelessWidget {
               itemBuilder: (BuildContext context, int index) {
                 final String estado = estados[index];
                 final bool selected = selectedEstado == estado;
-                return FilterChip(
-                  label: Text(estado),
-                  selected: selected,
-                  onSelected: (_) => onEstadoSelected(estado),
+                return Tooltip(
+                  message: 'Filtrar reparaciones por estado $estado',
+                  child: FilterChip(
+                    label: Text(estado),
+                    selected: selected,
+                    onSelected: (_) => onEstadoSelected(estado),
+                  ),
                 );
               },
             ),
@@ -256,9 +265,12 @@ class _ReparacionesFilterBar extends StatelessWidget {
           if (totalCount > 0)
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
-              child: Text(
-                'Mostrando $filteredCount de $totalCount órdenes',
-                style: textTheme.labelSmall,
+              child: Semantics(
+                liveRegion: true,
+                child: Text(
+                  'Mostrando $filteredCount de $totalCount órdenes',
+                  style: textTheme.labelSmall,
+                ),
               ),
             ),
           const Divider(),

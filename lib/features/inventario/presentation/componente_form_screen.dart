@@ -424,24 +424,29 @@ class _ComponenteFormScreenState extends State<ComponenteFormScreen> {
                                 ),
                               ),
                               const SizedBox(height: 24),
-                              FilledButton.icon(
-                                onPressed: vm.isSaving ? null : _submit,
-                                icon: vm.isSaving
-                                    ? SizedBox(
-                                        width: 18,
-                                        height: 18,
-                                        child: CircularProgressIndicator(
-                                          strokeWidth: 2,
-                                          color: colorScheme.onPrimary,
-                                        ),
-                                      )
-                                    : const Icon(Icons.save_outlined),
-                                label: Text(
-                                  vm.isSaving
-                                      ? 'Guardando componente...'
-                                      : (_isEditing
-                                            ? 'Guardar cambios'
-                                            : 'Registrar componente'),
+                              Tooltip(
+                                message: _isEditing
+                                    ? 'Guardar cambios del componente'
+                                    : 'Registrar componente en inventario',
+                                child: FilledButton.icon(
+                                  onPressed: vm.isSaving ? null : _submit,
+                                  icon: vm.isSaving
+                                      ? SizedBox(
+                                          width: 18,
+                                          height: 18,
+                                          child: CircularProgressIndicator(
+                                            strokeWidth: 2,
+                                            color: colorScheme.onPrimary,
+                                          ),
+                                        )
+                                      : const Icon(Icons.save_outlined),
+                                  label: Text(
+                                    vm.isSaving
+                                        ? 'Guardando componente...'
+                                        : (_isEditing
+                                              ? 'Guardar cambios'
+                                              : 'Registrar componente'),
+                                  ),
                                 ),
                               ),
                             ],

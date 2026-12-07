@@ -504,14 +504,17 @@ class _StatusLifecycleCard extends StatelessWidget {
               runSpacing: 8,
               children: [
                 for (final String estado in AppConstants.estadosReparacion)
-                  ChoiceChip(
-                    label: Text(estado),
-                    selected: currentEstado == estado,
-                    onSelected: isSaving
-                        ? null
-                        : (bool selected) {
-                            if (selected) onSelectEstado(estado);
-                          },
+                  Tooltip(
+                    message: 'Cambiar estado a $estado',
+                    child: ChoiceChip(
+                      label: Text(estado),
+                      selected: currentEstado == estado,
+                      onSelected: isSaving
+                          ? null
+                          : (bool selected) {
+                              if (selected) onSelectEstado(estado);
+                            },
+                    ),
                   ),
               ],
             ),
@@ -610,10 +613,15 @@ class _ConsumedComponentsCard extends StatelessWidget {
                   for (final ConsumoComponente item in consumos) ...[
                     ListTile(
                       contentPadding: EdgeInsets.zero,
-                      leading: CircleAvatar(
-                        backgroundColor: colorScheme.primaryContainer,
-                        foregroundColor: colorScheme.onPrimaryContainer,
-                        child: Text('${item.cantidadUtilizada}'),
+                      leading: Semantics(
+                        label: 'Cantidad utilizada: ${item.cantidadUtilizada}',
+                        child: ExcludeSemantics(
+                          child: CircleAvatar(
+                            backgroundColor: colorScheme.primaryContainer,
+                            foregroundColor: colorScheme.onPrimaryContainer,
+                            child: Text('${item.cantidadUtilizada}'),
+                          ),
+                        ),
                       ),
                       title: Text(item.componenteNombre),
                       subtitle: item.notasInstalacion.trim().isNotEmpty

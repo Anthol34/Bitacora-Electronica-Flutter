@@ -127,6 +127,14 @@ class AdaptiveGrid extends StatelessWidget {
           );
         }
 
+        final double bodySize =
+            Theme.of(context).textTheme.bodyMedium?.fontSize ?? 14.0;
+        final double effectiveScale = math.max(
+          1.0,
+          MediaQuery.textScalerOf(context).scale(bodySize) / 14.0,
+        );
+        final double effectiveExtent = mainAxisExtent * effectiveScale;
+
         return GridView.builder(
           controller: controller,
           physics: physics,
@@ -137,7 +145,7 @@ class AdaptiveGrid extends StatelessWidget {
             crossAxisCount: columns,
             mainAxisSpacing: spacing,
             crossAxisSpacing: spacing,
-            mainAxisExtent: mainAxisExtent,
+            mainAxisExtent: effectiveExtent,
           ),
           itemBuilder: itemBuilder,
         );

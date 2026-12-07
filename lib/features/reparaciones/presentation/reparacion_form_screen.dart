@@ -381,24 +381,29 @@ class _ReparacionFormScreenState extends State<ReparacionFormScreen> {
                                     setState(() => _fechaEntrega = null),
                               ),
                               const SizedBox(height: 24),
-                              FilledButton.icon(
-                                onPressed: vm.isSaving ? null : _submit,
-                                icon: vm.isSaving
-                                    ? SizedBox(
-                                        width: 18,
-                                        height: 18,
-                                        child: CircularProgressIndicator(
-                                          strokeWidth: 2,
-                                          color: colorScheme.onPrimary,
-                                        ),
-                                      )
-                                    : const Icon(Icons.save_outlined),
-                                label: Text(
-                                  vm.isSaving
-                                      ? 'Guardando orden...'
-                                      : (_isEditing
-                                            ? 'Guardar cambios'
-                                            : 'Registrar reparación'),
+                              Tooltip(
+                                message: _isEditing
+                                    ? 'Guardar cambios de la orden de reparación'
+                                    : 'Registrar nueva orden de reparación',
+                                child: FilledButton.icon(
+                                  onPressed: vm.isSaving ? null : _submit,
+                                  icon: vm.isSaving
+                                      ? SizedBox(
+                                          width: 18,
+                                          height: 18,
+                                          child: CircularProgressIndicator(
+                                            strokeWidth: 2,
+                                            color: colorScheme.onPrimary,
+                                          ),
+                                        )
+                                      : const Icon(Icons.save_outlined),
+                                  label: Text(
+                                    vm.isSaving
+                                        ? 'Guardando orden...'
+                                        : (_isEditing
+                                              ? 'Guardar cambios'
+                                              : 'Registrar reparación'),
+                                  ),
                                 ),
                               ),
                             ],
@@ -489,9 +494,12 @@ class _DeliveryDatePickerTile extends StatelessWidget {
               onPressed: enabled ? onClear : null,
               icon: const Icon(Icons.close_rounded),
             ),
-          TextButton(
-            onPressed: enabled ? onPick : null,
-            child: const Text('Elegir'),
+          Tooltip(
+            message: 'Elegir fecha estimada o real de entrega',
+            child: TextButton(
+              onPressed: enabled ? onPick : null,
+              child: const Text('Elegir'),
+            ),
           ),
         ],
       ),
